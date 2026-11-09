@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: payments
+  datasource:
+    url: jdbc:postgresql://localhost:5432/payments_db
+    username: postgres
+    password: parol
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
