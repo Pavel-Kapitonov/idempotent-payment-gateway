@@ -125,4 +125,15 @@ public class PaymentService {
         String message = e.getMostSpecificCause().getMessage();
         return message != null && message.contains("uq_payment_merchant_order");
     }
+
+    @Transactional(readOnly = true)
+    public PaymentResponse getPayment(String apiKey, UUID paymentId) {
+        Merchant merchant = authenticate(apiKey);
+
+        Payment payment = paymentRepository
+                .findByPaymentIdAndMerchantId(paymentId, merchant.getId())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Payment not found"));
+        return PaymentResponse.from(payment);
+    }
 }
