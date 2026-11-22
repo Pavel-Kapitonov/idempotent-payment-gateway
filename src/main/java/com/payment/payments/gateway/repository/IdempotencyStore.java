@@ -27,7 +27,7 @@ public class IdempotencyStore {
                         RETURNING idempotency_key_id
                         """)
                 .param("merchantId", merchantId)
-                .param("IdemKey", idemKey)
+                .param("idemKey", idemKey)
                 .param("requestHash", requestHash)
                 .query(Long.class)
                 .optional();
@@ -55,7 +55,7 @@ public class IdempotencyStore {
         jdbc.sql("""
                 UPDATE gateway.idempotency_key
                 SET status = 'COMPLETED',
-                    payment_id = paymentId,
+                    payment_id = :paymentId,
                     response_status = :responseStatus,
                     response_body = CAST(:responseBody AS jsonb)
                 WHERE idempotency_key_id = :id
