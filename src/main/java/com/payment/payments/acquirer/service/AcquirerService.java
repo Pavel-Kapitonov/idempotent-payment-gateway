@@ -10,12 +10,18 @@ import com.payment.payments.acquirer.repository.OperationRepository;
 import com.payment.payments.acquirer.repository.TestCardRepository;
 import com.payment.payments.acquirer.service.CardHasher;
 
+import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+
 
 import java.time.YearMonth;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.Objects;
 
+@Service
 public class AcquirerService {
     public static final long TIMEOUT_DELAY_MS = 30_000;
     public static final long SLOW_DELAY_MS = 5_000;
@@ -37,7 +43,17 @@ public class AcquirerService {
     public Outcome authorize(AuthorizeRequest req) {
         Optional<Operation> existing = operations.findByGatewayTransactionId(req.transactionId());
         if (existing.isPresent()) {
-            return new Outcome(toResponse(existing.get()), 0);
+            Operation old = existing.get();
+            Long cardId = cards.findByPanHash(hasher.hashPan(req.pan()))
+                    .map(TestCard::getId)
+                    .orElse(null);
+            boolean sameRequest = Objects.equals(old.getCardId(), cardId)
+                    && old.getAmount() == req.amount();
+            if (!sameRequest) {
+                throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_ENTITY,
+                        "transactionId was already used with a different request");
+            }
+            return new Outcome(toResponse(old), 0);
         }
 
         TestCard card = cards.findByPanHash(hasher.hashPan(req.pan())).orElse(null);
@@ -94,7 +110,7 @@ public class AcquirerService {
     private boolean detailsMatch(TestCard card, AuthorizeRequest req) {
         return card.getExpMonth() == req.expMonth()
                 && card.getExpYear() == req.expYear()
-                && card.getCvvHash().equals(hasher.hashCvv(req.pan(), req.pan()));
+                && card.getCvvHash().equals(hasher.hashCvv(req.pan(), req.cvv()));
     }
 
     private boolean isExpired(TestCard card) {
