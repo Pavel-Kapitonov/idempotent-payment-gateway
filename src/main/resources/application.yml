@@ -10,3 +10,6 @@ spring:
       ddl-auto: validate
   flyway:
     enabled: true
+
+acquirer:
+  pepper: demo-bank-pepper
