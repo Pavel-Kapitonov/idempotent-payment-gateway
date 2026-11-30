@@ -45,6 +45,17 @@ public class Payment {
     @Column(name = "return_url", nullable = false)
     private String returnUrl;
 
+    @JdbcTypeCode(SqlTypes.CHAR)
+    @Column(name = "card_last4", length = 4)
+    private String cardLast4;
+
+    @JdbcTypeCode(SqlTypes.CHAR)
+    @Column(name = "card_bin", length = 6)
+    private String cardBin;
+
+    @Column(name = "card_brand")
+    private String cardBrand;
+
     @Column(name = "created_at")
     private Instant createdAt;
 
