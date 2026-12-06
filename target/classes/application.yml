@@ -16,3 +16,8 @@ acquirer:
 
 bank:
   base-url: http://localhost:8080/bank
+
+shop:
+  gateway-base-url: http://localhost:8080
+  public-url: http://localhost:8080
+  api-key: sk_test_demo_key_123

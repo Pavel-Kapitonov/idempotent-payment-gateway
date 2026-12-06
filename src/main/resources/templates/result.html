@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta th:if="${status == 'PENDING'}" http-equiv="refresh" content="5">
+  <title>Результат оплаты</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400&display=swap">
+  <link rel="stylesheet" href="/css/pay.css">
+  <link rel="stylesheet" href="/css/shop.css">
+</head>
+<body>
+<main class="page">
+  <section class="panel shop">
+    <h1 class="ok" th:if="${status == 'SUCCEEDED'}">Оплата прошла</h1>
+    <h1 class="bad" th:if="${status == 'FAILED'}">Оплата не прошла</h1>
+    <h1 th:if="${status == 'PENDING' or status == 'CREATED'}">Платёж обрабатывается</h1>
+
+    <p class="note" th:if="${status == 'SUCCEEDED'}">Спасибо за покупку!</p>
+    <p class="note" th:if="${status == 'FAILED'}">Проверьте данные карты или воспользуйтесь другой картой.</p>
+    <p class="note" th:if="${status == 'PENDING' or status == 'CREATED'}">Страница обновится автоматически.</p>
+
+    <div class="price" th:text="${amount}">1984 ₽</div>
+    <p class="note">Заказ № <span th:text="${orderId}">1</span></p>
+    <a class="pay" href="/shop"><span>В МАГАЗИН</span></a>
+  </section>
+</main>
+</body>
+</html>

@@ -1,4 +1,3 @@
-/* Положи файл шрифта в static/fonts; ненужные строки src можно удалить */
 @font-face {
   font-family: 'Benzin';
   font-weight: 700;
@@ -56,7 +55,6 @@ html, body {
   margin: 0 auto clamp(24px, 3.6vh, 44px);
 }
 
-/* Карта крупнее по центру страницы; все размеры внутри в cqw масштабируются пропорционально */
 .card {
   position: relative;
   width: min(100%, 760px);

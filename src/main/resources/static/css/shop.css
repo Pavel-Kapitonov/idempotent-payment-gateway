@@ -1,0 +1,7 @@
+.shop { text-align: center; width: min(100%, 480px); }
+.shop h1 { font: 700 clamp(22px, 5vw, 28px) var(--display); margin: 0 0 10px; }
+.shop .price { font: 700 30px var(--display); color: var(--accent); margin: 18px 0 26px; }
+.shop .note { font-size: 14px; margin: 0 0 14px; }
+.shop .ok { color: #2e7d32; }
+.shop .bad { color: #b3261e; }
+a.pay { text-decoration: none; }
