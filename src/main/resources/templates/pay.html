@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Платёжка: оплата</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400&display=swap">
+  <link rel="stylesheet" th:href="@{/css/pay.css}">
+</head>
+<body>
+<main class="page">
+  <form id="payForm" class="panel" method="post" th:action="@{/pay/{id}(id=${paymentId})}" novalidate>
+    <img class="logo" th:src="@{/img/logo.png}" alt="платёжка">
+
+    <div class="card">
+      <img class="card-bg" th:src="@{/img/card.png}" alt="">
+      <label class="lbl l-holder" for="holder">ФИО держателя:</label>
+      <input class="fld f-holder" id="holder" type="text" placeholder="IVAN IVANOV IVANOVICH"
+             maxlength="26" autocomplete="cc-name" autocapitalize="characters" spellcheck="false">
+
+      <label class="lbl l-pan" for="pan">номер карты:</label>
+      <input class="fld f-pan" id="pan" type="text" placeholder="1234 5678 9876 5432"
+             maxlength="23" inputmode="numeric" autocomplete="cc-number">
+
+      <label class="lbl l-exp" for="exp">действительно<br>до:</label>
+      <input class="fld f-exp" id="exp" type="text" placeholder="06 / 32"
+             maxlength="7" inputmode="numeric" autocomplete="cc-exp">
+
+      <label class="lbl l-cvv" for="cvv">CVV:</label>
+      <input class="fld f-cvv" id="cvv" type="text" placeholder="991"
+             maxlength="3" inputmode="numeric" autocomplete="cc-csc">
+    </div>
+
+    <p id="error" class="error" role="alert" th:text="${error}"></p>
+
+    <input type="hidden" name="pan" id="h-pan">
+    <input type="hidden" name="expMonth" id="h-month">
+    <input type="hidden" name="expYear" id="h-year">
+    <input type="hidden" name="cvv" id="h-cvv">
+
+    <div class="bottom">
+      <div class="sum">
+        <span class="sum-label">К ОПЛАТЕ:</span>
+        <span class="amount" th:text="${amount}">1984 ₽</span>
+      </div>
+      <button id="payBtn" class="pay" type="submit">
+        <span id="payText">ОПЛАТИТЬ</span>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </form>
+</main>
+<script th:src="@{/js/pay.js}"></script>
+</body>
+</html>

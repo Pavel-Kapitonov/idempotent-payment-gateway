@@ -13,3 +13,6 @@ spring:
 
 acquirer:
   pepper: demo-bank-pepper
+
+bank:
+  base-url: http://localhost:8080/bank

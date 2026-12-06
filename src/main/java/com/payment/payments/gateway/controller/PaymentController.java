@@ -37,7 +37,7 @@ public class PaymentController {
 
         ResponseEntity.BodyBuilder response = ResponseEntity.status(result.httpStatus());
         if (result.replayed()) {
-            response.header("Idempotend-Replayed", "true");
+            response.header("Idempotent-Replayed", "true");
         }
         return response.body(result.body());
     }

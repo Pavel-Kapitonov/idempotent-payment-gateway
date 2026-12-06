@@ -1,0 +1,168 @@
+/* Положи файл шрифта в static/fonts; ненужные строки src можно удалить */
+@font-face {
+  font-family: 'Benzin';
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/Benzin-Bold.woff2') format('woff2'),
+       url('/fonts/Benzin-Bold.woff') format('woff'),
+       url('/fonts/Benzin-Bold.ttf') format('truetype'),
+       url('/fonts/Benzin-Bold.otf') format('opentype');
+}
+
+:root {
+  --bg: #EAEAEA;
+  --ink: #2a2a2a;
+  --accent: #C67877;
+  --field: #3a3a3a;
+  --field-line: #6b6b6b;
+  --label: #8c8c8c;
+  --bad: #ff7a7a;
+  --display: 'Benzin', 'Arial Black', Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  min-height: 100%;
+  margin: 0;
+  background: var(--bg);
+  font-family: 'Montserrat', system-ui, sans-serif;
+  color: var(--ink);
+}
+
+.page {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 4vh, 48px) clamp(16px, 4vw, 48px);
+}
+
+.panel {
+  width: min(100%, 960px);
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo {
+  display: block;
+  width: clamp(220px, 28vw, 360px);
+  height: auto;
+  margin: 0 auto clamp(24px, 3.6vh, 44px);
+}
+
+/* Карта крупнее по центру страницы; все размеры внутри в cqw масштабируются пропорционально */
+.card {
+  position: relative;
+  width: min(100%, 760px);
+  margin: 0 auto;
+  aspect-ratio: 1127 / 689;
+  container-type: inline-size;
+}
+
+.card-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.lbl {
+  position: absolute;
+  color: var(--label);
+  font-size: 2.7cqw;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.fld {
+  position: absolute;
+  background: var(--field);
+  border: 1px solid var(--field-line);
+  border-radius: 1.8cqw;
+  color: #fff;
+  font: 700 4.1cqw var(--display);
+  padding: 0 2.2cqw;
+  outline: none;
+  min-width: 0;
+  text-transform: uppercase;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.fld::placeholder { color: rgba(255, 255, 255, .22); }
+.fld:focus { border-color: var(--accent); box-shadow: 0 0 0 .45cqw rgba(169, 150, 242, .4); }
+.fld.bad { border-color: var(--bad); }
+
+.l-holder { left: 25.1%; top: 29.4%; }  .f-holder { left: 24%;   top: 35%;   width: 72.2%; height: 10.5%; font-size: 3.4cqw; }
+.l-pan    { left: 5.1%;  top: 52.2%; }  .f-pan    { left: 4.1%;  top: 57.2%; width: 72.2%; height: 10.5%; font-size: 4.3cqw; }
+.l-exp    { left: 5.1%;  top: 77.6%; }  .f-exp    { left: 27.6%; top: 76.6%; width: 25.2%; height: 11.8%; }
+.l-cvv    { left: 75.6%; top: 80.4%; }  .f-cvv    { left: 83%;   top: 76.6%; width: 13.2%; height: 11.8%; padding: 0 1.2cqw; }
+
+.error {
+  margin: 16px 0 0;
+  text-align: center;
+  color: #b3261e;
+  font-size: clamp(14px, 1.3vw, 16px);
+}
+.error:empty { display: none; }
+
+.bottom {
+  width: min(100%, 760px);
+  margin: clamp(28px, 4vh, 48px) auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 28px;
+  flex-wrap: wrap;
+}
+
+.sum {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sum-label {
+  font-size: clamp(14px, 1.2vw, 16px);
+  letter-spacing: .03em;
+}
+
+.amount {
+  font: 700 clamp(28px, 3.2vw, 40px) var(--display);
+  color: var(--accent);
+}
+
+.pay {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  border: 0;
+  border-radius: 16px;
+  cursor: pointer;
+  background: var(--accent);
+  color: #fff;
+  padding: clamp(16px, 1.8vh, 22px) clamp(26px, 2.6vw, 36px);
+  font: 700 clamp(16px, 1.4vw, 19px) var(--display);
+  transition: filter .15s, transform .15s;
+}
+
+.pay:hover { filter: brightness(1.06); }
+.pay:active { transform: translateY(1px); }
+.pay:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.pay:disabled { opacity: .6; cursor: progress; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+@media (max-width: 520px) {
+  .bottom { justify-content: center; }
+  .sum { align-items: center; text-align: center; }
+  .pay { width: 100%; justify-content: center; }
+}
