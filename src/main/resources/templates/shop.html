@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Магазин</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400&display=swap">
+  <link rel="stylesheet" href="/css/pay.css">
+  <link rel="stylesheet" href="/css/shop.css">
+</head>
+<body>
+<main class="page">
+  <section class="panel shop">
+    <h1 th:text="${name}">Набор сгущёнки</h1>
+    <div class="price" th:text="${price}">1984 ₽</div>
+    <p class="note bad" th:if="${param.error}">Не удалось создать платёж. Попробуйте ещё раз.</p>
+    <form method="post" action="/shop/buy">
+      <input type="hidden" name="productId" th:value="${productId}">
+      <button class="pay" type="submit"><span>КУПИТЬ</span></button>
+    </form>
+  </section>
+</main>
+<script>
+  document.querySelector('form').addEventListener('submit', function () {
+    var b = this.querySelector('button'); setTimeout(function () { b.disabled = true; }, 0);
+  });
+</script>
+</body>
+</html>
