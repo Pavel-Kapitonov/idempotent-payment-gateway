@@ -21,3 +21,8 @@ shop:
   gateway-base-url: http://localhost:8080
   public-url: http://localhost:8080
   api-key: sk_test_demo_key_123
+
+reconcile:
+  interval-ms: 10000
+  stuck-after-seconds: 20
+  give-up-after-seconds: 300
