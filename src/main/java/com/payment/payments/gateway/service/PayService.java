@@ -57,7 +57,7 @@ public class PayService {
         try {
             return tx.execute(status -> {
                 Payment p = getPayment(paymentId);
-                if (p.getStatus() != PaymentStatus.PENDING) {
+                if (p.getStatus() != PaymentStatus.CREATED) {
                     throw new ResponseStatusException(HttpStatus.CONFLICT,
                             "Payment is already being processed or completed");
                 }
@@ -76,7 +76,7 @@ public class PayService {
 
                 events.save(new PaymentEvent(p.getPaymentId(), PaymentStatus.CREATED,
                         PaymentStatus.PENDING, "CARD_SUBMITTED"));
-                return new Attempt(t.getPaymentId(), p.getAmount());
+                return new Attempt(t.getId(), p.getAmount());
             });
         } catch (OptimisticLockingFailureException | DataIntegrityViolationException e) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Payment is already being processed");

@@ -19,7 +19,7 @@ public record CardForm(String pan, Integer expMonth, Integer expYear, String cvv
         if (cvv == null) {
             return "Заполните поле cvv";
         }
-        if (cvv.matches("\\d{3}")) {
+        if (!cvv.matches("\\d{3}")) {
             return "Неверный cvv";
         }
         return null;
