@@ -1,0 +1,14 @@
+server:
+  port: 8081
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/payments_test
+
+bank:
+  base-url: http://localhost:8081/bank
+
+reconcile:
+  interval-ms: 2000
+  stuck-after-seconds: 15
+  give-up-after-seconds: 300
